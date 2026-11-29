@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHOVEMANCER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, mischievous arcade poster — a tiny wizard against a very long drop.
+   IDEA: the page is the pillar itself — you scroll DOWN the arena into the void.
+   PICTURE: a pixel-art floating arena: wizard in the middle, goblins being shoved off the edge, a long fall below.
+   COLOUR and TYPE: night void violet, grass green, wizard-orb cyan, gold for coins; Pixelify Sans titles, Rubik body.
+   LAYOUT: full-bleed night bands; hero scene centred, then features, maps, screens, privacy policy, footer. */
+:root{color-scheme:dark;--bg:#150b2b;--bg2:#1e1140;--ink:#f1ecff;--soft:#b7a9e0;--green:#5fc95a;--cyan:#66e6ff;--gold:#ffd25a;--red:#ff6a6a;--line:#3a2a6a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.px{font-family:"Pixelify Sans",monospace;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+h3{font-size:22px;margin-bottom:6px}
+a{color:var(--cyan)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:rgba(21,11,43,.92);backdrop-filter:blur(6px);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+nav .logo{font-family:"Pixelify Sans";font-weight:700;font-size:22px;color:var(--gold);text-decoration:none;margin-right:auto}
+nav a.l{color:var(--soft);text-decoration:none;padding:8px 2px;min-height:44px;display:inline-flex;align-items:center}
+nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
+.hero{text-align:center;background:radial-gradient(ellipse at 50% 30%,#2d1a5e 0%,var(--bg) 70%);padding-bottom:0}
+.hero h1{font-size:clamp(52px,10vw,112px);color:var(--gold);text-shadow:0 5px 0 #8a4b12,0 10px 0 rgba(0,0,0,.35);letter-spacing:1px}
+.hero .tag{font-size:clamp(18px,2.4vw,24px);color:var(--soft);margin:14px auto 22px;max-width:640px;font-family:"Pixelify Sans"}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#102010;font-family:"Pixelify Sans";font-weight:700;font-size:20px;padding:14px 26px;border-radius:4px;box-shadow:0 5px 0 #2d7a2a;text-decoration:none}
+.cta small{font-weight:500;font-size:14px;opacity:.75}
+.scene{max-width:900px;margin:28px auto 0;aspect-ratio:16/10}
+.scene svg{width:100%;height:100%;display:block;shape-rendering:crispEdges}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.card{background:var(--bg2);border:2px solid var(--line);border-radius:6px;padding:20px}
+.card .ico{width:44px;height:44px;margin-bottom:10px;image-rendering:pixelated}
+.card p{margin:0;color:var(--soft)}
+.feat{background:linear-gradient(var(--bg),var(--bg2))}
+.maps .card{position:relative;overflow:hidden;padding-top:96px}
+.maps .sky{position:absolute;inset:0 0 auto 0;height:80px}
+.maps .boss{color:var(--gold);font-size:14px;margin-top:8px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.shots figure{margin:0;background:#0d0620;border:2px solid var(--line);border-radius:6px;overflow:hidden}
+.shots img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.shots figcaption{padding:10px 14px;color:var(--soft);font-size:14px}
+.privacy{background:#0f0822}
+.policy{max-width:760px}
+.policy h3{margin-top:26px;color:var(--cyan);font-size:20px}
+.policy p,.policy li{color:#d9d0f5}
+.policy .date{color:var(--soft);font-size:14px}
+details{margin-top:30px;border:2px solid var(--line);border-radius:6px;padding:14px 18px;background:var(--bg2)}
+summary{cursor:pointer;font-family:"Pixelify Sans";font-size:20px;min-height:32px}
+footer{border-top:2px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(70px,260px) rotate(200deg);opacity:0}}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.fall{animation:fall 2.6s ease-in infinite;transform-box:fill-box;transform-origin:center}
+.fall.b{animation-delay:1.3s}
+.bob{animation:bob 1.6s steps(4) infinite}
+@media(prefers-reduced-motion:reduce){.fall,.bob{animation:none}}
+@media(max-width:600px){nav a.l{font-size:14px}.hero .tag{font-size:17px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">SHOVEMANCER</a>
+  <a class="l" href="#features">Features</a>
+  <a class="l" href="#maps">Maps</a>
+  <a class="l" href="#screens">Screens</a>
+  <a class="l" href="#privacy">Privacy</a>
+</div></nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <h1>SHOVEMANCER</h1>
+    <p class="tag">One wizard. One pillar. A very, very long way down.</p>
+    <span class="cta">Coming soon to Android <small>· Google Play</small></span>
+    <div class="scene" aria-label="Pixel art: a wizard on a floating grass arena shoving goblins off the edge into the void">
+      <svg viewBox="0 0 320 200" role="img">
+        <defs>
+          <radialGradient id="glow"><stop offset="0" stop-color="#66e6ff" stop-opacity=".55"/><stop offset="1" stop-color="#66e6ff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="pillar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2d55"/><stop offset="1" stop-color="#150b2b"/></linearGradient>
+          <radialGradient id="torch"><stop offset="0" stop-color="#ffcf6a" stop-opacity=".7"/><stop offset="1" stop-color="#ffcf6a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g fill="#e8e0ff" id="stars"></g>
+        <!-- floating debris -->
+        <rect x="24" y="40" width="10" height="10" fill="#2a2148" transform="rotate(20 29 45)"/>
+        <rect x="280" y="62" width="14" height="14" fill="#2a2148" transform="rotate(-15 287 69)"/>
+        <rect x="262" y="160" width="8" height="8" fill="#2a2148"/>
+        <!-- pillar falling into the void -->
+        <path d="M70 108 L70 200 L250 200 L250 108 Z" fill="url(#pillar)"/>
+        <g fill="#2a2045" opacity=".8" id="bricks"></g>
+        <!-- arena top: grass ring + wooden floor -->
+        <ellipse cx="160" cy="108" rx="92" ry="34" fill="#245a2a"/>
+        <ellipse cx="160" cy="104" rx="92" ry="34" fill="#3f9a3c"/>
+        <ellipse cx="160" cy="104" rx="60" ry="21" fill="#5a3a2a"/>
+        <g fill="#4a2e22"><rect x="110" y="98" width="100" height="1"/><rect x="104" y="104" width="112" height="1"/><rect x="112" y="110" width="96" height="1"/></g>
+        <g fill="#5fc95a" id="tufts"></g>
+        <!-- torches -->
+        <circle cx="88" cy="96" r="12" fill="url(#torch)"/><rect x="87" y="94" width="2" height="6" fill="#6b4a2a"/><rect x="86" y="91" width="4" height="3" fill="#ffcf6a"/>
+        <circle cx="232" cy="96" r="12" fill="url(#torch)"/><rect x="231" y="94" width="2" height="6" fill="#6b4a2a"/><rect x="230" y="91" width="4" height="3" fill="#ffcf6a"/>
+        <!-- push shockwave -->
+        <ellipse cx="160" cy="104" rx="30" ry="10" fill="none" stroke="#66e6ff" stroke-width="2" opacity=".55"/>
+        <!-- wizard -->
+        <g class="bob">
+          <circle cx="160" cy="86" r="16" fill="url(#glow)"/>
+          <rect x="153" y="92" width="14" height="12" fill="#4a35b5"/>
+          <rect x="153" y="92" width="4" height="12" fill="#3a2890"/>
+          <rect x="154" y="86" width="12" height="6" fill="#f2c79e"/>
+          <rect x="157" y="88" width="2" height="2" fill="#1f1f29"/><rect x="161" y="88" width="2" height="2" fill="#1f1f29"/>
+          <rect x="150" y="84" width="20" height="2" fill="#322376"/>
+          <rect x="154" y="80" width="12" height="4" fill="#402e99"/>
+          <rect x="156" y="76" width="8" height="4" fill="#402e99"/>
+          <rect x="158" y="72" width="5" height="4" fill="#402e99"/>
+          <rect x="161" y="70" width="4" height="2" fill="#402e99"/>
+          <rect x="170" y="80" width="2" height="24" fill="#734d26"/>
+          <rect x="168" y="76" width="6" height="5" fill="#66e6ff"/>
+        </g>
+        <!-- goblins on the arena -->
+        <g transform="translate(118 94)"><rect width="8" height="8" fill="#599940"/><rect x="-2" y="1" width="2" height="2" fill="#599940"/><rect x="8" y="1" width="2" height="2" fill="#599940"/><rect x="2" y="2" width="1" height="1" fill="#ffe633"/><rect x="5" y="2" width="1" height="1" fill="#ffe633"/><rect x="1" y="8" width="6" height="4" fill="#3d6a2c"/></g>
+        <g transform="translate(194 100)"><rect width="10" height="10" fill="#a6332e"/><rect x="1" y="-3" width="2" height="3" fill="#e6d9b3"/><rect x="7" y="-3" width="2" height="3" fill="#e6d9b3"/><rect x="2" y="3" width="2" height="1" fill="#ffe633"/><rect x="6" y="3" width="2" height="1" fill="#ffe633"/><rect x="1" y="10" width="8" height="4" fill="#7b2729"/></g>
+        <!-- goblins flying off the edge -->
+        <g class="fall"><g transform="translate(238 92)"><rect width="8" height="8" fill="#599940"/><rect x="-2" y="1" width="2" height="2" fill="#599940"/><rect x="8" y="1" width="2" height="2" fill="#599940"/><rect x="2" y="3" width="1" height="2" fill="#1f1f29"/><rect x="5" y="3" width="1" height="2" fill="#1f1f29"/><rect x="1" y="8" width="6" height="4" fill="#3d6a2c"/></g></g>
+        <g class="fall b"><g transform="translate(70 100)"><rect width="8" height="8" fill="#386640"/><rect x="0" y="-2" width="8" height="3" fill="#26472b"/><rect x="2" y="3" width="1" height="2" fill="#1f1f29"/><rect x="5" y="3" width="1" height="2" fill="#1f1f29"/><rect x="1" y="8" width="6" height="4" fill="#26472b"/></g></g>
+        <text x="252" y="86" fill="#ffd25a" font-family="Pixelify Sans,monospace" font-size="9">BYE!</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band feat" id="features">
+  <div class="wrap">
+    <h2>Don't fight. Shove.</h2>
+    <p style="color:var(--soft);max-width:640px;margin:0 0 26px">Shovemancer is a top-down arena game where you never really defeat anyone. You just push goblins, bosses and the occasional confused angel off a floating pillar, and let gravity do the paperwork.</p>
+    <div class="grid" id="featGrid"></div>
+  </div>
+</section>
+
+<section class="band maps" id="maps">
+  <div class="wrap">
+    <h2>Three arenas. Zero railings.</h2>
+    <p style="color:var(--soft);max-width:640px;margin:0 0 26px">Every ten waves the pillar travels somewhere new, and a boss is waiting at the end of each one.</p>
+    <div class="grid" id="mapGrid"></div>
+  </div>
+</section>
+
+<section class="band" id="screens">
+  <div class="wrap">
+    <h2>Screens</h2>
+    <div class="shots">
+      <figure><img src="shot_menu2.png" alt="Menu island: the SHOVEMANCER logo above a floating grass arena with rune stones for Grimoire, Quit and Play" width="877" height="496"><figcaption>The menu island. Shove a rune stone to pick what happens next.</figcaption></figure>
+      <figure><img src="shot_wave.png" alt="Wave 1 begins: the wizard stands in the middle of a stone arena lit by four torches" width="875" height="492"><figcaption>Wave 1. Everything past the edge is a very bad idea.</figcaption></figure>
+    </div>
+    <p style="color:var(--soft);font-size:14px;margin-top:12px">Early development screenshots; the final game may look different.</p>
+  </div>
+</section>
+
+<section class="band privacy" id="privacy">
+  <div class="wrap policy">
+    <h2>Privacy Policy</h2>
+    <p class="date">Effective date: 29 November 2026 · Applies to the Shovemancer game for Android.</p>
+    <p>Shovemancer is a single-player, offline game. This policy explains what happens to your information when you play it. The short version: the game does not collect, send or sell any personal information.</p>
+    <h3>Information we collect</h3>
+    <p>None. The game does not ask for your name, email, location, contacts, photos or any other personal information, and it does not require an account.</p>
+    <h3>Data stored on your device</h3>
+    <p>Your game progress (scores, rune shards, unlocked spells, skins, settings and language) is saved only on your own device, using the standard local storage of the game engine. It never leaves your device and is deleted when you uninstall the game or clear its app data.</p>
+    <h3>Advertising and analytics</h3>
+    <p>The current version contains no advertising and no third-party analytics or tracking. If a future version adds either, this policy will be updated before that version is released, and the change will be described here.</p>
+    <h3>In-game purchases</h3>
+    <p>Skins and upgrades are bought with rune shards earned by playing. The game currently has no real-money purchases.</p>
+    <h3>Permissions</h3>
+    <p>The game does not request access to your camera, microphone, location, contacts or files. Vibration is used only for haptic feedback and can be turned off in Settings.</p>
+    <h3>Children</h3>
+    <p>Because the game collects no personal information, it collects none from children either.</p>
+    <h3>Changes to this policy</h3>
+    <p>If this policy changes, the new version will be posted on this page with a new effective date.</p>
+    <h3>Contact</h3>
+    <p>Questions about this policy can be sent to the developer through the contact email shown on the game's Google Play page.</p>
+
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">
+  <span class="px" style="color:var(--gold);font-size:18px">SHOVEMANCER</span>
+  <span>Made with Unity · © 2026</span>
+  <a href="#privacy">Privacy Policy</a>
+</div></footer>
+
+<script>
+{
+  const feats = [
+    ["Four shoves","Arcane Bolt, Blast, Ice Nova and Blink. Each one pushes, none of them hurts. Physics does the rest.","#66e6ff"],
+    ["Cards every wave","Pick one of three upgrades between waves and build something ridiculous by wave twenty.","#ffd25a"],
+    ["The cauldron","Collect ingredients, brew secret recipes and unlock hidden runes for your spells.","#5fc95a"],
+    ["Random events","Wind, crumbling floors, lava eruptions and a kraken who is surprisingly helpful.","#ff9a5a"],
+    ["Map tasks","Six challenges per arena. Finish them all to earn that map's robe.","#c88cff"],
+    ["Skins with style","Phoenix, Rainbow, Frost and Shadow: hats on fire, hats in every colour, tiny private snowstorms.","#ff6a6a"],
+  ];
+  const icon = c => `<svg class="ico" viewBox="0 0 11 11"><rect x="3" y="1" width="5" height="1" fill="${c}"/><rect x="2" y="2" width="7" height="1" fill="${c}"/><rect x="1" y="3" width="9" height="5" fill="${c}"/><rect x="2" y="8" width="7" height="1" fill="${c}"/><rect x="3" y="9" width="5" height="1" fill="${c}"/><rect x="3" y="4" width="2" height="2" fill="#fff" opacity=".6"/></svg>`;
+  document.getElementById('featGrid').innerHTML = feats.map(f => `<div class="card">${icon(f[2])}<h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+
+  const maps = [
+    ["The Void","Endless purple nothing, drifting debris and a goblin echo that keeps waving at you.","Boss: the Voidcaller","#2a1650","#66e6ff"],
+    ["Heaven","Cloud seas, a queue of angels at the gates and holy beams that do not check whose side you are on.","Boss: the Gatekeeper","#78a6dc","#ffd25a"],
+    ["The Forge","Lava, anvils falling from the sky and a pillar that would really like to crumble.","Boss: the Forgefather","#4a1810","#ff7a1f"],
+  ];
+  const sky = (bg, ac) => `<svg class="sky" viewBox="0 0 120 32" preserveAspectRatio="none"><rect width="120" height="32" fill="${bg}"/><rect x="40" y="18" width="40" height="6" fill="${ac}" opacity=".85"/><rect x="44" y="24" width="32" height="8" fill="#000" opacity=".25"/><rect x="58" y="10" width="4" height="8" fill="${ac}"/><rect x="12" y="6" width="3" height="3" fill="${ac}" opacity=".6"/><rect x="100" y="12" width="4" height="4" fill="${ac}" opacity=".5"/></svg>`;
+  document.getElementById('mapGrid').innerHTML = maps.map(m => `<div class="card">${sky(m[3], m[4])}<h3>${m[0]}</h3><p>${m[1]}</p><div class="boss px">${m[2]}</div></div>`).join('');
+
+  // stars + bricks + grass tufts for the hero scene
+  const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7);
+  let st = ''; for (let i = 0; i < 60; i++) st += `<rect x="${Math.floor(rnd()*320)}" y="${Math.floor(rnd()*200)}" width="1" height="1" opacity="${(0.3 + rnd()*0.7).toFixed(2)}"/>`;
+  document.getElementById('stars').innerHTML = st;
+  let br = ''; for (let y = 120; y < 200; y += 8) for (let x = 72 + ((y / 8) % 2) * 8; x < 248; x += 16) br += `<rect x="${x}" y="${y}" width="14" height="6"/>`;
+  document.getElementById('bricks').innerHTML = br;
+  let tf = ''; for (let i = 0; i < 70; i++) { const a = rnd() * Math.PI * 2, r = 0.72 + rnd() * 0.26; const x = 160 + Math.cos(a) * 92 * r, y = 104 + Math.sin(a) * 34 * r; tf += `<rect x="${Math.round(x)}" y="${Math.round(y)}" width="2" height="2"/>`; }
+  document.getElementById('tufts').innerHTML = tf;
+}
+</script>
+</body>
+</html>
